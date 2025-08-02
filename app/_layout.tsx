@@ -1,17 +1,27 @@
 import '../global.css';
 
 import { Stack } from 'expo-router';
-
-export const unstable_settings = {
-  // Ensure that reloading on `/modal` keeps a back button present.
-  initialRouteName: '(tabs)',
-};
+import { useFonts } from 'expo-font';
+import { useEffect } from 'react';
+import * as SplashScreen from 'expo-splash-screen';
 
 export default function RootLayout() {
+  const [fontLoaded, error] = useFonts({
+    'QuickSand-Bold': require('../assets/fonts/Quicksand-Bold.ttf'),
+    'QuickSand-Medium': require('../assets/fonts/Quicksand-Medium.ttf'),
+    'QuickSand-Regular': require('../assets/fonts/Quicksand-Regular.ttf'),
+    'QuickSand-SemiBold': require('../assets/fonts/Quicksand-SemiBold.ttf'),
+    'QuickSand-Light': require('../assets/fonts/Quicksand-Light.ttf'),
+  });
+
+  useEffect(() => {
+    if (error) throw error;
+    if (fontLoaded) SplashScreen.hideAsync();
+  }, [fontLoaded, error]);
+
   return (
     <Stack>
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-      <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
+      <Stack.Screen name="(auth)" options={{ headerShown: false }} />
     </Stack>
   );
 }
